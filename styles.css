@@ -27,7 +27,7 @@
   --shadow-md: 0 6px 20px rgba(15, 35, 50, 0.09);
 
   --nav-height: 64px;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-bottom: max(20px, env(safe-area-inset-bottom, 0px));
   --safe-top: env(safe-area-inset-top, 0px);
 }
 
@@ -77,7 +77,7 @@ button {
 /* ==================== TAB PANELS ==================== */
 .tab-panel {
   display: none;
-  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 24px);
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 40px);
 }
 
 .tab-panel.is-active {
@@ -815,7 +815,8 @@ button {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
-  padding-bottom: var(--safe-bottom);
+  padding-top: 6px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 16px rgba(15, 35, 50, 0.05);
 }
 
