@@ -1,0 +1,11 @@
+# macOS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# 원본 및 미리보기/캡처용 임시 파일 (배포 제외)
+danang tour_schedule.csv
+preview.html
+danang-tour-overview.png
+screenshots/

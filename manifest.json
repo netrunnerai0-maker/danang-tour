@@ -1,0 +1,20 @@
+{
+  "name": "다낭 가족여행 가이드",
+  "short_name": "다낭 여행",
+  "description": "성인 4명 다낭 가족여행 일정·환율 N빵·베트남어 회화 오프라인 PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F7F8",
+  "theme_color": "#0D7C7B",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

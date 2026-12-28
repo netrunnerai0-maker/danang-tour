@@ -1,0 +1,15 @@
+day,time,title,category,memo,map_url
+0,23:50,다낭 국제공항 도착,이동,"1/10 밤 도착 예정, 입국 수속 후 그랩/픽업 이동",https://www.google.com/maps/place//data=!4m2!3m1!1s0x314219bab9b63451:0xd7a9441e697a048c
+0,1:00,소호 부티크 호텔 체크인,숙소,1박 숙박 (도착 시간 고려),https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142178405d8f1fd:0xd2b5638d4344c8d9
+1,9:00,바나힐 투어,관광,"1/11 (원문: 비나힐), 오전 출발 권장",https://www.google.com/maps/place//data=!4m2!3m1!1s0x3141f60e6b3844c9:0x5c53b85f61797909
+1,19:00,소호 부티크 호텔 복귀,숙소,2일차 숙박,https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142178405d8f1fd:0xd2b5638d4344c8d9
+2,10:00,다낭 간단 시내투어,관광,1/12 오전 가볍게 둘러보기,
+2,13:00,신라 모노그램 리조트,숙소,짐 보관 또는 얼리 체크인 확인,https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142119c2c123e41:0x9d58506e75be29bf
+2,16:00,호이안 이동 및 야경 관광,관광,올드타운 거리관광 및 저녁/야경,https://www.google.com/maps/place//data=!4m2!3m1!1s0x31420f0062ae7c13:0xdea0701c8330039c
+2,21:00,신라 모노그램 리조트 복귀,숙소,1박 숙박,https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142119c2c123e41:0x9d58506e75be29bf
+3,10:00,리조트 휴양 (수영 등),휴식,1/13 온종일 호캉스 즐기기,https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142119c2c123e41:0x9d58506e75be29bf
+3,18:00,신라 모노그램 리조트,숙소,2박째 숙박,https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142119c2c123e41:0x9d58506e75be29bf
+4,12:00,다낭 시내 이동 및 투어,관광,1/14 체크아웃 후 시내 관광/쇼핑/식사,
+4,18:00,소호 부티크 호텔 (0.5박),숙소,짐 정리 및 출국 전 휴식/샤워,https://www.google.com/maps/place//data=!4m2!3m1!1s0x3142178405d8f1fd:0xd2b5638d4344c8d9
+4,22:00,다낭 국제공항 출발,이동,0.5박 호텔에서 공항으로 이동,https://www.google.com/maps/place//data=!4m2!3m1!1s0x314219bab9b63451:0xd7a9441e697a048c
+5,1:05,귀국 비행기 탑승,이동,1/15 새벽 출발,https://www.google.com/maps/place//data=!4m2!3m1!1s0x314219bab9b63451:0xd7a9441e697a048c
