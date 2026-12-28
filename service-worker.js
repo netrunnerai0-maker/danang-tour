@@ -1,9 +1,9 @@
-const CACHE_NAME = "danang-tour-pwa-v3";
+const CACHE_NAME = "danang-tour-pwa-v4";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=4",
+  "./app.js?v=4",
   "./schedule.csv",
   "./manifest.json",
   "./icon.svg"
@@ -34,25 +34,22 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // External requests (e.g. Google Sheets CSV) always go network-first without interfering with app fallback logic
+  // External requests (e.g. Google Sheets CSV) bypass SW cache
   if (url.origin !== self.location.origin) {
     return;
   }
 
-  // Same-origin assets: cache-first with background refresh, falling back to cache when offline
+  // Network-first for same-origin assets so updates apply immediately when online,
+  // falling back to cache cleanly when offline
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });
