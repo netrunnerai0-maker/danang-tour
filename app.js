@@ -21,6 +21,43 @@ const DAY_LABELS = {
   "5": "Day 5 (1/15)"
 };
 
+// 비상 연락처 (번호/지도 링크 수정 시 아래 EMERGENCY_CONTACTS 배열만 변경하면 자동 반영됩니다)
+const EMERGENCY_CONTACTS = [
+  // 1. 영사관 · 외교부
+  { group: "consulate", name: "주다낭 대한민국 총영사관 (대표)", phone: "+84-236-356-6100", badge: "전화" },
+  { group: "consulate", name: "주다낭 총영사관 긴급 (24시간)", phone: "+84-90-599-6600", badge: "긴급", urgent: true },
+  { group: "consulate", name: "외교부 영사콜센터 (24시간)", phone: "+82-2-3210-0404", badge: "전화" },
+
+  // 2. 베트남 현지 긴급번호
+  { group: "local", name: "베트남 경찰", phone: "113" },
+  { group: "local", name: "소방/화재", phone: "114" },
+  { group: "local", name: "응급/구급차", phone: "115" },
+
+  // 3. 다낭 대표 병원 (외국인 진료/통역 가능 — 번호 변경 시 아래 phone 값만 수정)
+  {
+    group: "hospital",
+    name: "다낭 빈맥 국제병원 (Vinmec Da Nang)",
+    note: "외국인 진료/통역 가능 · 30 Thang 4 St",
+    phone: "+84-236-3711-111",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Vinmec+Da+Nang+International+Hospital"
+  },
+  {
+    group: "hospital",
+    name: "다낭 패밀리 병원 (Family Hospital)",
+    note: "24시간 응급 · 한국어 핫라인 +84-911-424-040",
+    phone: "+84-236-3632-333",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Family+Hospital+Da+Nang"
+  },
+
+  // 4. 여행자보험 해외 의료지원 (가입한 보험사 24시간 우리말 상담 번호를 phone에 입력하세요)
+  {
+    group: "insurance",
+    name: "여행자보험 해외 의료지원 (우리말 24시간)",
+    note: "보험 가입 후 app.js의 EMERGENCY_CONTACTS에서 번호 입력",
+    phone: "" // 예: "+82-2-1234-5678"
+  }
+];
+
 const PHRASES = [
   // 식당
   { category: "식당", ko: "고수 빼주세요", vn: "Không bỏ rau mùi nhé", pron: "콩 버 자우 무이 녜" },
@@ -494,6 +531,98 @@ function updateCurrencyUI() {
   }
 }
 
+/* ==================== EMERGENCY CONTACTS ==================== */
+function toTelHref(phone) {
+  return `tel:${String(phone || "").replace(/[^\d+]/g, "")}`;
+}
+
+function renderEmergencyContacts() {
+  const container = document.getElementById("emergency-body");
+  if (!container) return;
+
+  const consulates = EMERGENCY_CONTACTS.filter((c) => c.group === "consulate");
+  const locals = EMERGENCY_CONTACTS.filter((c) => c.group === "local");
+  const hospitals = EMERGENCY_CONTACTS.filter((c) => c.group === "hospital");
+  const insurances = EMERGENCY_CONTACTS.filter((c) => c.group === "insurance");
+
+  const consulateHtml = consulates
+    .map(
+      (c) => `
+      <a class="emergency-item${c.urgent ? " is-urgent" : ""}" href="${toTelHref(c.phone)}">
+        <span class="emergency-item-info">
+          <strong>${escapeHtml(c.name)}</strong>
+          <small>${escapeHtml(c.phone)}</small>
+        </span>
+        <span class="emergency-call-chip">${escapeHtml(c.badge || "전화")}</span>
+      </a>`
+    )
+    .join("");
+
+  const localHtml = locals
+    .map(
+      (c) => `
+      <a class="emergency-short-btn" href="${toTelHref(c.phone)}">
+        <span class="emergency-short-label">${escapeHtml(c.name)}</span>
+        <strong>${escapeHtml(c.phone)}</strong>
+      </a>`
+    )
+    .join("");
+
+  const hospitalHtml = hospitals
+    .map(
+      (c) => `
+      <div class="emergency-hospital-card">
+        <div class="emergency-item-info">
+          <strong>${escapeHtml(c.name)}</strong>
+          ${c.note ? `<span class="emergency-note">${escapeHtml(c.note)}</span>` : ""}
+          <small>${escapeHtml(c.phone)}</small>
+        </div>
+        <div class="emergency-actions">
+          <a class="emergency-action-btn is-call" href="${toTelHref(c.phone)}">전화 걸기</a>
+          ${
+            c.mapUrl
+              ? `<a class="emergency-action-btn is-map" href="${escapeHtml(c.mapUrl)}" target="_blank" rel="noopener noreferrer">구글 맵</a>`
+              : ""
+          }
+        </div>
+      </div>`
+    )
+    .join("");
+
+  const insuranceHtml = insurances
+    .map((c) => {
+      const hasPhone = Boolean((c.phone || "").trim());
+      if (hasPhone) {
+        return `
+          <a class="emergency-item" href="${toTelHref(c.phone)}">
+            <span class="emergency-item-info">
+              <strong>${escapeHtml(c.name)}</strong>
+              <small>${escapeHtml(c.phone)}</small>
+            </span>
+            <span class="emergency-call-chip">전화</span>
+          </a>`;
+      }
+      return `
+        <div class="emergency-item is-placeholder">
+          <span class="emergency-item-info">
+            <strong>${escapeHtml(c.name)}</strong>
+            <span class="emergency-note">${escapeHtml(c.note || "번호 미입력")}</span>
+          </span>
+          <span class="emergency-placeholder-chip">미입력</span>
+        </div>`;
+    })
+    .join("");
+
+  container.innerHTML = `
+    <div class="emergency-list">${consulateHtml}</div>
+    <div class="emergency-short-grid">${localHtml}</div>
+    <div class="emergency-group-label">다낭 대표 병원 (외국인 진료/통역)</div>
+    <div class="emergency-list">${hospitalHtml}</div>
+    <div class="emergency-group-label">여행자보험</div>
+    <div class="emergency-list">${insuranceHtml}</div>
+  `;
+}
+
 /* ==================== PHRASE CARDS & MODAL ==================== */
 function renderPhrases() {
   const container = document.getElementById("phrase-list");
@@ -742,6 +871,7 @@ function init() {
   bindEvents();
   renderQuickButtons();
   updateCurrencyUI();
+  renderEmergencyContacts();
   renderPhrases();
   loadSchedule();
   registerServiceWorker();

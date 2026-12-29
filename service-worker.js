@@ -1,9 +1,9 @@
-const CACHE_NAME = "danang-tour-pwa-v6";
+const CACHE_NAME = "danang-tour-pwa-v7";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6",
-  "./app.js?v=6",
+  "./styles.css?v=7",
+  "./app.js?v=7",
   "./schedule.csv",
   "./manifest.json",
   "./icon.svg"

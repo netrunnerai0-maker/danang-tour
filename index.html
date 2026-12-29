@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
@@ -206,55 +206,14 @@
           <summary class="emergency-summary">
             <span class="emergency-summary-left">
               <span class="emergency-dot" aria-hidden="true"></span>
-              <span>비상 연락처 (영사관 · 113 · 114 · 115)</span>
+              <span>비상 연락처 (영사관 · 병원 · 113/114/115)</span>
             </span>
             <svg class="emergency-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </summary>
 
-          <div class="emergency-body">
-            <div class="emergency-list">
-              <a class="emergency-item" href="tel:+842363566100">
-                <span class="emergency-item-info">
-                  <strong>주다낭 대한민국 총영사관 (대표)</strong>
-                  <small>+84-236-356-6100</small>
-                </span>
-                <span class="emergency-call-chip">전화</span>
-              </a>
-
-              <a class="emergency-item is-urgent" href="tel:+84905996600">
-                <span class="emergency-item-info">
-                  <strong>주다낭 총영사관 긴급 (24시간)</strong>
-                  <small>+84-90-599-6600</small>
-                </span>
-                <span class="emergency-call-chip">긴급</span>
-              </a>
-
-              <a class="emergency-item" href="tel:+82232100404">
-                <span class="emergency-item-info">
-                  <strong>외교부 영사콜센터 (24시간)</strong>
-                  <small>+82-2-3210-0404</small>
-                </span>
-                <span class="emergency-call-chip">전화</span>
-              </a>
-            </div>
-
-            <div class="emergency-short-grid">
-              <a class="emergency-short-btn" href="tel:113">
-                <span class="emergency-short-label">베트남 경찰</span>
-                <strong>113</strong>
-              </a>
-              <a class="emergency-short-btn" href="tel:114">
-                <span class="emergency-short-label">소방/화재</span>
-                <strong>114</strong>
-              </a>
-              <a class="emergency-short-btn" href="tel:115">
-                <span class="emergency-short-label">응급/구급차</span>
-                <strong>115</strong>
-              </a>
-            </div>
-          </div>
+          <div id="emergency-body" class="emergency-body"></div>
         </details>
       </div>
 
@@ -317,6 +276,6 @@
   <!-- ==================== 토스트 알림 ==================== -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
