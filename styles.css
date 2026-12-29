@@ -678,6 +678,169 @@ button {
 }
 
 /* ==================== PHRASE CARDS ==================== */
+.emergency-wrap {
+  padding: 14px 16px 0;
+}
+
+.emergency-card {
+  background: var(--surface);
+  border: 1px solid #F3D1CE;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.emergency-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: #FFF6F5;
+  color: #B42318;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.emergency-summary::-webkit-details-marker {
+  display: none;
+}
+
+.emergency-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emergency-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D92D20;
+  flex-shrink: 0;
+}
+
+.emergency-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.emergency-card[open] .emergency-chevron {
+  transform: rotate(180deg);
+}
+
+.emergency-body {
+  padding: 12px;
+  border-top: 1px solid #F6DDD9;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emergency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emergency-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+
+.emergency-item:active {
+  transform: scale(0.985);
+  background: #FCEAE8;
+}
+
+.emergency-item.is-urgent {
+  background: #FFF5F5;
+  border-color: #F4C7C3;
+}
+
+.emergency-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.emergency-item-info strong {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.emergency-item-info small {
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #B42318;
+}
+
+.emergency-call-chip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #D92D20;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.emergency-short-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.emergency-short-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  background: #FFF5F5;
+  border: 1px solid #F4C7C3;
+  text-decoration: none;
+  color: #B42318;
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+
+.emergency-short-btn:active {
+  transform: scale(0.97);
+  background: #FCE3E0;
+}
+
+.emergency-short-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.emergency-short-btn strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #B42318;
+}
+
 .phrase-list {
   display: flex;
   flex-direction: column;
