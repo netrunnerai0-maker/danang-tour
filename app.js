@@ -9,7 +9,8 @@ const STORAGE_KEYS = {
   scheduleCsv: "danang_tour_schedule_csv_v1",
   scheduleUpdatedAt: "danang_tour_schedule_updated_at_v1",
   exchangeRate: "danang_tour_exchange_rate_v1",
-  partySize: "danang_tour_party_size_v1"
+  partySize: "danang_tour_party_size_v1",
+  shoppingChecked: "danang_tour_shopping_checked_v1"
 };
 
 const DAY_LABELS = {
@@ -75,6 +76,28 @@ const RESTAURANTS = [
   // 호이안 (신라 모노그램 인근)
   { category: "호이안", name: "모닝글로리 (Morning Glory Signature)", menu: "화이트로즈 · 까오러우 · 반쎄오", area: "호이안 올드타운" },
   { category: "호이안", name: "미쓰리 (Miss Ly)", menu: "프라이드 완탄 · 화이트로즈", area: "호이안 올드타운" }
+];
+
+// 쇼핑 · 구매 리스트 (수정/추가 시 아래 SHOPPING_LIST 배열만 변경하면 자동 반영됩니다)
+const SHOPPING_LIST = [
+  // 커피 · 차
+  { category: "커피·차", name: "G7 / 콘삭(다람쥐) 커피", desc: "선물용 믹스·드립백 대표" },
+  { category: "커피·차", name: "아치카페(Archcafe) 코코넛 카푸치노", desc: "달달한 코코넛 향 커피" },
+  { category: "커피·차", name: "달랏/연꽃차", desc: "부담 없는 어른들 선물용" },
+
+  // 과자 · 간식
+  { category: "과자·간식", name: "체리쉬(Cherish) 망고젤리", desc: "가성비 좋은 기본 망고젤리" },
+  { category: "과자·간식", name: "캐슈넛 / 마카다미아", desc: "껍질 있는 볶음·와사비 맛 등" },
+  { category: "과자·간식", name: "코코넛 크래커", desc: "바삭하고 가벼운 간식" },
+  { category: "과자·간식", name: "건망고", desc: "설탕 덜 들어간 제품 위주" },
+
+  // 소스 · 식재료
+  { category: "소스·식재료", name: "친수(Chinsu) 칠리소스", desc: "베트남 국민 매콤 소스" },
+  { category: "소스·식재료", name: "하오하오 / 비폰 쌀국수 컵라면", desc: "가볍게 먹기 좋은 현지 라면" },
+
+  // 한시장 · 소품
+  { category: "소품·기타", name: "라탄 백 / 소품", desc: "한시장 대표 기념품 (흥정 필수)" },
+  { category: "소품·기타", name: "호랑이연고 / 베파텐(연고류)", desc: "약국·마트에서 많이 찾는 품목" }
 ];
 
 const PHRASES = [
@@ -151,6 +174,8 @@ const state = {
   scheduleItems: [],
   selectedDay: "all",
   selectedRestaurantCategory: "all",
+  selectedShoppingCategory: "all",
+  checkedShoppingNames: loadCheckedShopping(),
   selectedPhraseCategory: "all",
   direction: "VND_TO_KRW", // or "KRW_TO_VND"
   inputAmount: 0,
@@ -176,6 +201,22 @@ function loadSavedPartySize() {
     if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 20) return parsed;
   } catch (_) {}
   return DEFAULT_PARTY_SIZE;
+}
+
+function loadCheckedShopping() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.shoppingChecked);
+    const parsed = JSON.parse(raw || "[]");
+    if (Array.isArray(parsed)) return new Set(parsed);
+  } catch (_) {}
+  return new Set();
+}
+
+function saveCheckedShopping() {
+  safeStorageSet(
+    STORAGE_KEYS.shoppingChecked,
+    JSON.stringify(Array.from(state.checkedShoppingNames))
+  );
 }
 
 function safeStorageGet(key) {
@@ -580,6 +621,51 @@ function renderRestaurants() {
     .join("");
 }
 
+/* ==================== SHOPPING LIST ==================== */
+function renderShoppingList() {
+  const container = document.getElementById("shopping-list");
+  const countEl = document.getElementById("shopping-count");
+  if (!container) return;
+
+  const totalCount = SHOPPING_LIST.length;
+  const checkedCount = SHOPPING_LIST.filter((item) =>
+    state.checkedShoppingNames.has(item.name)
+  ).length;
+  if (countEl) {
+    countEl.textContent = `${checkedCount}/${totalCount}`;
+  }
+
+  const filtered =
+    state.selectedShoppingCategory === "all"
+      ? SHOPPING_LIST
+      : SHOPPING_LIST.filter((item) => item.category === state.selectedShoppingCategory);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">해당 카테고리의 품목이 없습니다.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered
+    .map((item) => {
+      const checked = state.checkedShoppingNames.has(item.name);
+      return `
+      <label class="shopping-item${checked ? " is-checked" : ""}">
+        <input
+          type="checkbox"
+          class="shopping-checkbox"
+          data-name="${escapeHtml(item.name)}"
+          ${checked ? "checked" : ""}
+        />
+        <span class="shopping-text">
+          <strong class="shopping-name">${escapeHtml(item.name)}</strong>
+          <span class="shopping-desc">${escapeHtml(item.desc)}</span>
+        </span>
+        <span class="shopping-cat-tag">${escapeHtml(item.category)}</span>
+      </label>`;
+    })
+    .join("");
+}
+
 /* ==================== EMERGENCY CONTACTS ==================== */
 function toTelHref(phone) {
   return `tel:${String(phone || "").replace(/[^\d+]/g, "")}`;
@@ -896,6 +982,34 @@ function bindEvents() {
     renderRestaurants();
   });
 
+  // 쇼핑 카테고리 필터
+  document.getElementById("shopping-filter-bar")?.addEventListener("click", (e) => {
+    const pill = e.target.closest(".filter-pill");
+    if (!pill) return;
+    state.selectedShoppingCategory = pill.dataset.category || "all";
+    document.querySelectorAll("#shopping-filter-bar .filter-pill").forEach((el) => {
+      const active = el === pill;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-selected", String(active));
+    });
+    renderShoppingList();
+  });
+
+  // 쇼핑 체크박스 토글 (localStorage 저장)
+  document.getElementById("shopping-list")?.addEventListener("change", (e) => {
+    const checkbox = e.target.closest(".shopping-checkbox");
+    if (!checkbox) return;
+    const itemName = checkbox.dataset.name;
+    if (!itemName) return;
+    if (checkbox.checked) {
+      state.checkedShoppingNames.add(itemName);
+    } else {
+      state.checkedShoppingNames.delete(itemName);
+    }
+    saveCheckedShopping();
+    renderShoppingList();
+  });
+
   // 회화 카테고리 필터
   document.getElementById("phrase-filter-bar")?.addEventListener("click", (e) => {
     const pill = e.target.closest(".filter-pill");
@@ -934,6 +1048,7 @@ function init() {
   renderQuickButtons();
   updateCurrencyUI();
   renderRestaurants();
+  renderShoppingList();
   renderEmergencyContacts();
   renderPhrases();
   loadSchedule();
