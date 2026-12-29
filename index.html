@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -191,8 +191,11 @@
 
         <div id="phrase-filter-bar" class="filter-scroll" role="tablist" aria-label="회화 카테고리">
           <button type="button" class="filter-pill is-active" data-category="all" role="tab" aria-selected="true">전체</button>
+          <button type="button" class="filter-pill" data-category="입국심사" role="tab" aria-selected="false">입국심사</button>
+          <button type="button" class="filter-pill" data-category="호텔 체크인" role="tab" aria-selected="false">호텔 체크인</button>
           <button type="button" class="filter-pill" data-category="식당" role="tab" aria-selected="false">식당</button>
           <button type="button" class="filter-pill" data-category="카페" role="tab" aria-selected="false">카페</button>
+          <button type="button" class="filter-pill" data-category="마사지" role="tab" aria-selected="false">마사지</button>
           <button type="button" class="filter-pill" data-category="택시/이동" role="tab" aria-selected="false">택시/이동</button>
           <button type="button" class="filter-pill" data-category="기타" role="tab" aria-selected="false">기타</button>
         </div>
@@ -257,6 +260,6 @@
   <!-- ==================== 토스트 알림 ==================== -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

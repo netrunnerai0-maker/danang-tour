@@ -45,6 +45,25 @@ const PHRASES = [
   { category: "택시/이동", ko: "에어컨 좀 세게 틀어주세요", vn: "Bật điều hòa mạnh hơn giúp tôi", pron: "벗 디에우 호아 마인 헌 줍 또이" },
   { category: "택시/이동", ko: "트렁크 열어주세요", vn: "Mở cốp xe giúp tôi nhé", pron: "머 꼽 세 줍 또이 녜" },
 
+  // 입국심사 (영어/베트남어 병기)
+  { category: "입국심사", ko: "관광하러 왔습니다", vn: "Tôi đến du lịch (Tourism)", pron: "또이 덴 주 릭" },
+  { category: "입국심사", ko: "가족 4명이 함께 왔습니다", vn: "Tôi đi cùng gia đình 4 người", pron: "또이 디 꿈 자 딘 본 응으어이" },
+  { category: "입국심사", ko: "5일간 머무릅니다", vn: "Tôi ở lại 5 ngày (5 days)", pron: "또이 어 라이 남 응아이" },
+
+  // 호텔 체크인 (소호 부티크 / 신라 모노그램)
+  { category: "호텔 체크인", ko: "체크인하고 싶습니다", vn: "Cho tôi nhận phòng (Check-in)", pron: "쩌 또이 년 펑" },
+  { category: "호텔 체크인", ko: "짐 좀 먼저 맡길 수 있나요?", vn: "Cho tôi gửi hành lý trước nhé", pron: "쩌 또이 그이 한 리 쯔억 네" },
+  { category: "호텔 체크인", ko: "수건 추가해 주세요", vn: "Cho tôi thêm khăn tắm nhé", pron: "쩌 또이 템 칸 땀 네" },
+  { category: "호텔 체크인", ko: "조식 시간과 장소가 어디인가요?", vn: "Ăn sáng ở đâu và mấy giờ?", pron: "안 상 어 더우 바 머이 저?" },
+  { category: "호텔 체크인", ko: "레이트 체크아웃 되나요?", vn: "Có thể trả phòng muộn được không?", pron: "꺼 테 짜 펑 무온 드억 콩?" },
+
+  // 마사지
+  { category: "마사지", ko: "조금 살살 해주세요", vn: "Làm nhẹ tay thôi nhé", pron: "람 네 따이 토이 네" },
+  { category: "마사지", ko: "조금 더 세게 해주세요", vn: "Làm mạnh tay hơn một chút nhé", pron: "람 만 따이 헌 못 쭛 네" },
+  { category: "마사지", ko: "이 부위는 피해주세요 (아파요)", vn: "Tránh chỗ này ra nhé (đau)", pron: "짠 쪼 나이 자 네 (다우)" },
+  { category: "마사지", ko: "어깨/허리 집중해서 해주세요", vn: "Tập trung vào vai và lưng nhé", pron: "떱 쭝 바오 바이 바 릉 네" },
+  { category: "마사지", ko: "에어컨 조금 줄여주세요 (추워요)", vn: "Giảm điều hòa giúp tôi nhé (lạnh)", pron: "잠 디에우 호아 줍 또이 네 (란)" },
+
   // 기타
   { category: "기타", ko: "감사합니다", vn: "Cảm ơn", pron: "깜 언" },
   { category: "기타", ko: "얼마예요?", vn: "Bao nhiêu tiền ạ?", pron: "바오 니에우 띠엔 아?" },
