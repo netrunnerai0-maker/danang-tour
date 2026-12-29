@@ -395,6 +395,118 @@ button {
   border: 1px dashed var(--border);
 }
 
+/* ==================== RESTAURANTS ==================== */
+.restaurants-wrap {
+  padding: 4px 16px 8px;
+}
+
+.restaurants-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.restaurants-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.restaurants-summary::-webkit-details-marker {
+  display: none;
+}
+
+.restaurants-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.restaurants-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.restaurants-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.restaurants-card[open] .restaurants-chevron {
+  transform: rotate(180deg);
+}
+
+.restaurants-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.restaurant-filter-bar {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.restaurant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.restaurant-item {
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.restaurant-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.restaurant-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.restaurant-area {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.restaurant-menu {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
 /* ==================== CURRENCY & SPLIT ==================== */
 .currency-body {
   display: flex;

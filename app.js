@@ -58,6 +58,25 @@ const EMERGENCY_CONTACTS = [
   }
 ];
 
+// 추천 맛집 (수정/추가 시 아래 RESTAURANTS 배열만 변경하면 자동 반영됩니다)
+const RESTAURANTS = [
+  // 베트남 가정식 / 로컬
+  { category: "베트남식", name: "마담란 (Madame Lan)", menu: "반쎄오 · 분짜 · 모닝글로리", area: "소호 부티크 인근" },
+  { category: "베트남식", name: "벱꾸온 (Bep Cuon)", menu: "월남쌈(꾸온) · 파인애플 볶음밥", area: "미케비치 인근" },
+  { category: "베트남식", name: "냐벱 (Nha Bep)", menu: "쌀국수 · 베트남 가정식", area: "다낭 복귀 동선" },
+  { category: "베트남식", name: "포홍 (Pho Hong)", menu: "소고기 쌀국수", area: "다낭 복귀 동선" },
+
+  // 해산물
+  { category: "해산물", name: "목해산물 (Moc Quan)", menu: "갈릭버터 새우 · 타이거 새우 · 조개찜", area: "미케비치 인근" },
+
+  // 양식 / 스테이크
+  { category: "양식", name: "바빌론 스테이크 가든 (Babylon Steak)", menu: "스테이크 · 구이류", area: "소호 부티크 인근" },
+
+  // 호이안 (신라 모노그램 인근)
+  { category: "호이안", name: "모닝글로리 (Morning Glory Signature)", menu: "화이트로즈 · 까오러우 · 반쎄오", area: "호이안 올드타운" },
+  { category: "호이안", name: "미쓰리 (Miss Ly)", menu: "프라이드 완탄 · 화이트로즈", area: "호이안 올드타운" }
+];
+
 const PHRASES = [
   // 식당
   { category: "식당", ko: "고수 빼주세요", vn: "Không bỏ rau mùi nhé", pron: "콩 버 자우 무이 녜" },
@@ -131,6 +150,7 @@ const QUICK_AMOUNTS = {
 const state = {
   scheduleItems: [],
   selectedDay: "all",
+  selectedRestaurantCategory: "all",
   selectedPhraseCategory: "all",
   direction: "VND_TO_KRW", // or "KRW_TO_VND"
   inputAmount: 0,
@@ -531,6 +551,35 @@ function updateCurrencyUI() {
   }
 }
 
+/* ==================== RESTAURANTS ==================== */
+function renderRestaurants() {
+  const container = document.getElementById("restaurant-list");
+  if (!container) return;
+
+  const filtered =
+    state.selectedRestaurantCategory === "all"
+      ? RESTAURANTS
+      : RESTAURANTS.filter((r) => r.category === state.selectedRestaurantCategory);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state">해당 카테고리의 맛집이 없습니다.</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered
+    .map(
+      (item) => `
+      <div class="restaurant-item">
+        <div class="restaurant-top">
+          <strong class="restaurant-name">${escapeHtml(item.name)}</strong>
+          ${item.area ? `<span class="restaurant-area">${escapeHtml(item.area)}</span>` : ""}
+        </div>
+        <div class="restaurant-menu">${escapeHtml(item.menu)}</div>
+      </div>`
+    )
+    .join("");
+}
+
 /* ==================== EMERGENCY CONTACTS ==================== */
 function toTelHref(phone) {
   return `tel:${String(phone || "").replace(/[^\d+]/g, "")}`;
@@ -834,6 +883,19 @@ function bindEvents() {
     showToast(`기본 환율(${DEFAULT_RATE_PER_100_VND})로 복원됨`);
   });
 
+  // 맛집 카테고리 필터
+  document.getElementById("restaurant-filter-bar")?.addEventListener("click", (e) => {
+    const pill = e.target.closest(".filter-pill");
+    if (!pill) return;
+    state.selectedRestaurantCategory = pill.dataset.category || "all";
+    document.querySelectorAll("#restaurant-filter-bar .filter-pill").forEach((el) => {
+      const active = el === pill;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-selected", String(active));
+    });
+    renderRestaurants();
+  });
+
   // 회화 카테고리 필터
   document.getElementById("phrase-filter-bar")?.addEventListener("click", (e) => {
     const pill = e.target.closest(".filter-pill");
@@ -871,6 +933,7 @@ function init() {
   bindEvents();
   renderQuickButtons();
   updateCurrencyUI();
+  renderRestaurants();
   renderEmergencyContacts();
   renderPhrases();
   loadSchedule();
