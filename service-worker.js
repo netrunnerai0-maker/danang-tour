@@ -1,12 +1,14 @@
-const CACHE_NAME = "danang-tour-pwa-v9";
+const CACHE_NAME = "danang-tour-pwa-v10";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=9",
-  "./app.js?v=9",
+  "./styles.css?v=10",
+  "./app.js?v=10",
   "./schedule.csv",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
